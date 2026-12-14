@@ -6,28 +6,25 @@ begin
 
 subsection \<open>The common decision procedure\<close>
 
-text \<open>
-For a finite $V$, let $E(P)$ test whether some $A\in V$ satisfies $P$.
-This interface allows a list or an incremental generator. Given $C\in V$,
-a span $\Gamma$, and a natural number $k$, compute $D_k(\Gamma,C)$ as follows.
-\begin{enumerate}
-\setlength{\itemsep}{1pt}
-\item Reject if $k=0$ or the span is empty. For $k>0$ and a singleton
-      $[A]$, return the test $A\reach C$.
-\item Otherwise try every nonempty split $\Gamma=\Delta,\Theta$ and
-      every pair $A,B\in V$. Accept if both subcalls at $k-1$ succeed
-      for $(\Delta,A)$ and $(\Theta,B)$ and some $P\in O_m(A,B)$ reaches $C$.
-\end{enumerate}
-\begin{lemma}[Finite search]
-For $C\in V$, $D_{|\Gamma|}(\Gamma,C)$ succeeds exactly when
-$\Gamma\vdash_{m,V}C$.
-\end{lemma}
-\begin{proof}
-Induction on $k$ reconstructs one of the two displayed rules for each
+typst \<open>
+For a finite $V$, let $E(P)$ test whether some $A in V$ satisfies $P$.
+This interface allows a list or an incremental generator. Given $C in V$,
+a span $Gamma$, and a natural number $k$, compute $D_k( Gamma ,C)$ as follows.
+
++ Reject if $k=0$ or the span is empty. For $k>0$ and a singleton
+  $[A]$, return the test $A scripts(≼)_"T" C$.
++ Otherwise try every nonempty split $Gamma = Delta , Theta$ and
+  every pair $A,B in V$. Accept if both subcalls at $k-1$ succeed
+  for $( Delta ,A)$ and $( Theta ,B)$ and some $P in O_m(A,B)$ reaches $C$.
+
+*Lemma (Finite search).* For $C in V$, $D_(| Gamma |)( Gamma ,C)$ succeeds exactly when
+$Gamma tack.r_(m,V)C$.
+
+_Proof._ Induction on $k$ reconstructs one of the two displayed rules for each
 success. For completeness, induct on a bounded derivation with
-$k\ge|\Gamma|$. Both child spans are nonempty and strictly shorter.
+$k >= | Gamma |$. Both child spans are nonempty and strictly shorter.
 Their labels and split occur in the search, and $k-1$ suffices for each
-child. A leaf consumes one unit. \end{proof}
+child. A leaf consumes one unit.  $square.stroked$
 \<close>
 
 (*<*)

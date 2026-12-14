@@ -4,51 +4,48 @@ theory Optimizations
 begin
 (*>*)
 
-text \<open>
-\startpage
-\appendix
+typst \<open>
+#counter(heading).update(0)
+#set heading(numbering: "A.1")
 \<close>
 
 section \<open>Executable refinements\<close>
 
-text \<open>
+typst \<open>
 The decision theorem above is independent of the following shortcuts.
 A separate code equation proves that using them preserves the answer.
-
 \<close>
 
 subsection \<open>A conserved quantity\<close>
 
-text \<open>
+typst \<open>
 For an atom $p$ define $w_p(q)=[p=q]$ and
-$w_p(X\slsh dY)=w_p(X)-w_p(Y)$. A raised source $Y$ has weight
+$w_p(X slash_d Y)=w_p(X)-w_p(Y)$. A raised source $Y$ has weight
 $w_p(X)-(w_p(X)-w_p(Y))=w_p(Y)$. Each binary rule adds the weights of
 its premises, including when the two directions disagree. Induction
 therefore yields
-\[
-    \Gamma\vdash_m S\quad\Longrightarrow\quad
-    \sum_{C\ \mathrm{in}\ \Gamma} w_p(C)=w_p(S).
-\]
+$
+  Gamma tack.r_m S ==> sum_(C " in " Gamma) w_p(C) = w_p(S).
+$
 The sum counts occurrences. A mismatch rejects the assignment. Agreement
 alone cannot distinguish directions.
-
 \<close>
 
 subsection \<open>Why two words are special\<close>
 
-text \<open>
-For $|\Gamma|\le 2$, $V_1$ suffices even with crossing. A one-word proof
+typst \<open>
+For $| Gamma | <= 2$, $V_1$ suffices even with crossing. A one-word proof
 has only a lexical axiom and raisings. For a two-word application, a
 raised primary functor can be eliminated by exchanging the active side,
 strictly reducing the argument size. At a lexical functor the result and
 argument are subcategories.
 
-In a two-word composition, suppose the immediate result $X\slsh e Z$
-belongs to $V_0$. If the secondary $Y\slsh e Z$ is lexical, then $Y\in V_0$.
-Otherwise its last raising forces $Z=Y\slsh{\bar e} U$, again recovering
+In a two-word composition, suppose the immediate result $X slash_e Z$
+belongs to $V_0$. If the secondary $Y slash_e Z$ is lexical, then $Y in V_0$.
+Otherwise its last raising forces $Z=Y slash_(overline(e)) U$, again recovering
 $Y$. Thus both child labels belong to $V_1$. Any final raisings can be
 peeled first, since their sources are subcategories of the goal.
-Consequently the implementation searches $V_1$ first in $\BX$ and needs
+Consequently the implementation searches $V_1$ first in $"TBX"$ and needs
 the depth search only after failure on at least three leaves.
 \<close>
 

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "isabelle-typst": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797247946,
+        "narHash": "sha256-jpf75YuLOlVeqYc4UuKj64+wpkYphQXAB6Calf3A36c=",
+        "owner": "tani",
+        "repo": "isabelle-typst",
+        "type": "github",
+        "rev": "ad39f8aa4017a6652cd3fb6bcfabacd89c62468d"
+      },
+      "original": {
+        "owner": "tani",
+        "repo": "isabelle-typst",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794872590,
@@ -18,6 +34,7 @@
     },
     "root": {
       "inputs": {
+        "isabelle-typst": "isabelle-typst",
         "nixpkgs": "nixpkgs"
       }
     }

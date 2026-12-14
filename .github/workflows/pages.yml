@@ -1,4 +1,4 @@
-name: Isabelle, Scala.js and Pages
+name: Isabelle/Typst, Scala.js and Pages
 
 on:
   push:
@@ -26,8 +26,8 @@ jobs:
         run: |
           nix build --no-update-lock-file --no-link .#isabelle
           nix shell --no-update-lock-file .#isabelle -c isabelle version
-      - name: Check proofs and export HTML and Scala
-        run: nix shell --no-update-lock-file .#isabelle -c scripts/export.sh
+      - name: Check proofs and export Typst, PDF, HTML and Scala
+        run: nix develop --no-update-lock-file -c scripts/export.sh
       - name: Link the exported parser and verify all eight rules
         run: |
           nix develop --no-update-lock-file -c scripts/link.sh
@@ -36,6 +36,11 @@ jobs:
         run: |
           nix develop --no-update-lock-file -c npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
           nix develop --no-update-lock-file -c node web/tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: categorial-paper
+          path: output/
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

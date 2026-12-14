@@ -1,0 +1,34 @@
+/* Copyright (C) 2026 Masaya Taniguchi */
+/* SPDX-License-Identifier: 0BSD */
+
+:root {color-scheme:light; --accent:#14675f; color:#182f37; font: 1.18rem/1.6 Georgia,serif}
+body {max-width: 42rem; margin: 4rem auto; padding: 0 1.2rem; overflow-wrap:anywhere}
+body::before {content:"ISABELLE / TYPST"; display:block; letter-spacing:.16em; font: bold .74rem system-ui;
+  color:var(--accent); padding-bottom:.6rem; border-bottom:1px solid}
+h1,h2,h3 {line-height:1.16; text-wrap:balance}
+h2,h3,a,.theorem strong {color:var(--accent)}
+h2 {margin:1.5em 0 .5em; font-size:1.35rem}
+h3 {font-size:1.14rem}
+a {text-underline-offset:.16em}
+.theorem {border-left:3px solid var(--accent); padding:.35em 1em; margin:1.25em 0; overflow:auto; background:#f4f8f7}
+:target {background:#fff2bd}
+svg.typst-frame {max-width:100%; height:auto!important; vertical-align:-.08em}
+.theorem p {margin:0}
+@media(max-width:540px) {body{margin:1.75rem auto; font-size: .94rem} h1{font-size:1.72rem}}
+nav {font: .82rem system-ui; margin-top:1rem}
+nav p {margin:0}
+details {margin-top:2rem; font:.82rem/1.5 system-ui}
+summary {color:var(--accent); cursor:pointer}
+details pre {white-space:pre-wrap; font-size:.76rem}
+table {border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.93em}
+td,th {border-block:1px solid #bdd3ce; text-align:left; padding:.35em .6em}
+th {background:#edf5f3}
+td code {font-size:.8em}
+td svg.typst-frame {vertical-align:middle}
+body > svg.typst-frame {display:block; margin:1.1em auto}
+@media(max-width:540px) {
+  table {display:block; overflow-x:auto; overflow-wrap:normal}
+  td svg.typst-frame {max-width:none}
+  .theorem {padding:.5em}
+  .theorem svg.typst-frame {max-width:none}
+}

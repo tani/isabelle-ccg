@@ -7,16 +7,16 @@ begin
 
 subsection \<open>Subcategories and finite closure\<close>
 
-text \<open>
-Let $\subc(C)$ contain $C$ and all subterms of its two children, recursively.
+typst \<open>
+Let $op("Sub")(C)$ contain $C$ and all subterms of its two children, recursively.
 Put
-\begin{align*}
- V_0(\Gamma,S) &= \bigcup_{C\in\{S\}\cup\operatorname{set}(\Gamma)}\subc(C),\\
- V_1(\Gamma,S) &= V_0\cup\{X\slsh dY\mid X,Y\in V_0,\ d\in\{+,-\}\}.
-\end{align*}
-Both sets are finite. If $X\slsh dY\in V_0$, then $X,Y\in V_0$. We will
+$
+  V_0(Gamma,S) &= union.big_(C in {S} union op("set")(Gamma)) op("Sub")(C), \
+  V_1(Gamma,S) &= V_0 union { X slash_d Y ∣ X,Y in V_0, d in {+, -} }.
+$
+Both sets are finite. If $X slash_d Y in V_0$, then $X,Y in V_0$. We will
 use this fact in either direction of application. In particular, bounding
-a raised \emph{conclusion} bounds its source. Restricting only $X$ would
+a raised _conclusion_ bounds its source. Restricting only $X$ would
 still permit unbounded nesting.
 \<close>
 

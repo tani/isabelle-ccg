@@ -1,17 +1,17 @@
 import {once} from 'node:events';
 import {chromium} from 'playwright-core';
-import {spawn} from 'node:child_process';
+import {serve} from '../serve.mjs';
 import assert from 'node:assert/strict';
 
-const server = spawn('python3', ['-u','-m','http.server','8364','--bind','127.0.0.1','--directory','build/site']);
+const server = serve();
 let browser;
 try {
-  await once(server.stdout,'data');
+  await once(server,'listening');
   browser = await chromium.launch({executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome'});
   const page = await browser.newPage({viewport:{width:1280,height:900}});
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto('http://127.0.0.1:8364/');
+  await page.goto('http://127.0.0.1:' + server.address().port + '/');
   const ready = async status => {
     await page.waitForSelector('#status[data-state="'+status+'"]',{timeout:10000});
   };
@@ -37,14 +37,31 @@ try {
   await ready('accepted');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole('link',{name:'Paper'}).click();
-  assert(await page.locator('math').count() > 200);
+  assert(await page.locator('svg.typst-frame').count() > 200);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  const facts = page.locator('.theorem');
+  for (const name of ['subformula_property', 'harmonic_vocabulary', 'small_model_property',
+    'Cgt', 'Cgtb', 'Cgtbbx', 'tree_existence', 'licensed_tree_existence',
+    'parse_tree_sound', 'tree_parser_correct', 'decide_iff']) {
+    const fact = facts.filter({hasText: new RegExp('\\b' + name + '\\b')});
+    assert.equal(await fact.locator('svg.typst-frame').count(), 1, name);
+  }
+  assert.equal(await page.locator('a[href^="#thm-"]').count(), 3);
+  for (const link of await page.locator('a[href^="#thm-"]').all()) {
+    const target = await link.getAttribute('href');
+    await link.click();
+    assert.equal(await page.locator(target).count(), 1);
+    assert.equal(new URL(page.url()).hash, target);
+  }
+  const pdf = await page.request.get(new URL(await page.getByRole('link',{name:'PDF'}).getAttribute('href'),page.url()).href);
+  assert.equal((await pdf.body()).subarray(0,5).toString(), '%PDF-');
   assert.match(await page.locator('body').innerText(),/Small model/);
   await page.getByRole('link',{name:'Theories'}).click();
   await page.getByText('Tree_Parser',{exact:true}).click();
   assert.match(await page.locator('body').innerText(),/licensed_tree_existence/);
   assert.deepEqual(errors,[]);
-  console.log('Browser presets, SVG, input errors, mobile layout and theory links passed.');
+  console.log('Browser presets, SVG, input errors, mobile layout, Typst paper, PDF and theory links passed.');
 } finally {
   await browser?.close();
-  server.kill();
+  server.close();
 }

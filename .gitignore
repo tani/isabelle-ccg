@@ -1,5 +1,5 @@
 /build/
-/output/categorial/
+/output/
 /web/.scala-build/
 /web/.bsp/
 /web/node_modules

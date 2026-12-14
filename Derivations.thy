@@ -4,36 +4,30 @@ theory Derivations
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Finite search after erasing unary blocks\<close>
 
-text \<open>
-Write $A\reach C$ for zero or more raisings. A nonempty block ends in
-a category of the form $X\slsh d(X\slsh{\bar d}Y)$. Its predecessor is
+typst \<open>
+Write $A scripts(≼)_"T" C$ for zero or more raisings. A nonempty block ends in
+a category of the form $X slash_d (X slash_(overline(d)) Y)$. Its predecessor is
 unique. The directions must be opposite and the two copies of $X$ must
 agree. Peeling this pair strictly decreases the term size. Hence
-$A\reach C$ can be tested by working backwards from $C$, including a
+$A scripts(≼)_"T" C$ can be tested by working backwards from $C$, including a
 test for equality at each step.
-
 \<close>
 
 subsection \<open>A bounded judgement\<close>
 
-text \<open>
+typst \<open>
 Collapse each maximal block of raisings to an edge. Its lower endpoint
 is the output of a lexical or binary rule. Its upper endpoint is the label
 offered to the parent. Let $O_m(A,B)$ contain all immediate results of
-combining $A,B$ in that order. Define $\Gamma\vdash_{m,V}C$ by
-\[
- \frac{A\reach C\quad C\in V}{[A]\vdash_{m,V}C}
- \qquad
- \frac{\Gamma\vdash_{m,V} A\quad \Delta\vdash_{m,V} B
-       \quad P\in O_m(A,B)\quad P\reach C\quad C\in V}
-      {\Gamma,\Delta\vdash_{m,V} C}.
-\]
+combining $A,B$ in that order. Define $Gamma tack.r_(m,V)C$ by
+$
+  frac(A scripts(≼)_"T" C quad C in V, [A] tack.r_(m,V) C)
+$
+$
+  frac(Gamma tack.r_(m,V) A quad Delta tack.r_(m,V) B quad P in O_m(A,B) quad P scripts(≼)_"T" C quad C in V, Gamma thin Delta tack.r_(m,V) C).
+$
 Only the upper endpoints are explicitly restricted to $V$. Inserting
 the witnessing raising chains yields an ordinary derivation. Conversely,
 every ordinary derivation gives a bounded one when $V$ is the whole

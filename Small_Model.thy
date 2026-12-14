@@ -4,40 +4,34 @@ theory Small_Model
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>A small model for crossed composition\<close>
 
-text \<open>
+typst \<open>
 We now select the marks needed by a successful derivation. For a slash
-let $r(X\slsh dY)=Y$, and for an atom put $r(p)=p$. At each skeleton node
+let $r(X slash_d Y)=Y$, and for an atom put $r(p)=p$. At each skeleton node
 distinguish its immediate output $P$ from its exposed category $C$.
-The edge above that node witnesses $P\reach C$.
+The edge above that node witnesses $P scripts(≼)_"T" C$.
 
-\begin{lemma}[Marking a skeleton]
-A skeleton on $n$ leaves admits at most $9n-7$ marks sufficient to replay
+*Lemma (Marking a skeleton).* A skeleton on $n$ leaves admits at most $9n-7$ marks sufficient to replay
 its rules under $H$, with leaves and conclusion mapped by $H$.
-\end{lemma}
-\begin{proof}
-A leaf contributes its lexical category and exposed label. A binary node
+
+_Proof._ A leaf contributes its lexical category and exposed label. A binary node
 whose children expose $U$ and $V$ contributes the seven entries
-\[
-                 U,\ r(U),\ V,\ r(V),\ P,\ r(P),\ C .
-\]
-By \eqref{eq:rigidity}, each slash inspected by the rule keeps its
+$
+  U, r(U), V, r(V), P, r(P), C.
+$
+By the identity for a marked slash, each slash inspected by the rule keeps its
 outer constructor. Identical middle categories still agree after applying
 $H$. To see this explicitly, crossed composition maps to
-\[
-  \rulepair{H(X)/H(Y)}{H(Y)\bs H(Z)}{H(X)\bs H(Z)} .
-\]
+$
+  frac(H(X) slash H(Y) quad H(Y) backslash H(Z), H(X) backslash H(Z)).
+$
 The same argument covers both directions of application and all other
 compositions. Both endpoints of the final raising block are marked, so
 the previous lemma supplies its image. Induction on the skeleton replays
 the complete derivation. There are $n$ leaves and $n-1$ binary nodes,
 giving $2n+7(n-1)$ entries before repetitions are removed.
-\end{proof}
+ $square.stroked$
 \<close>
 
 (*<*)
@@ -111,13 +105,13 @@ fun tip where
 
 subsection \<open>An input-dependent domain\<close>
 
-text \<open>
+typst \<open>
 Add all of $V_0$ to these marks, choose $A$ to be the atoms in $V_0$,
-and take $p_0$ from the rightmost tip of $S$. Then $|N|\le M=9n+|V_0|$.
+and take $p_0$ from the rightmost tip of $S$. Then $|N| <= M=9n+|V_0|$.
 Depth is zero on atoms and one plus the maximum child depth on slashes.
-Let $\catset_k(A)$ be the categories of slash depth at most $k$ over $A$.
-Thus $\catset_0(A)=A$ and $\catset_{k+1}(A)$ is the one-step slash closure
-of $\catset_k(A)$. All these sets are finite.
+Let $cal(C)_k(A)$ be the categories of slash depth at most $k$ over $A$.
+Thus $cal(C)_0(A)=A$ and $cal(C)_(k+1)(A)$ is the one-step slash closure
+of $cal(C)_k(A)$. All these sets are finite.
 \<close>
 
 (*<*)
@@ -187,20 +181,17 @@ theorem small_model_property:
   unfolding depth_vocabulary_def[symmetric] by (rule depth_vocabulary_iff[symmetric])
 (*>*)
 
-text \<open>
-\begin{theorem}[Small model]
-For unrestricted raising, harmonic and crossed composition,
-\[
- \Gamma\vdash_{\BX}S \quad\Longleftrightarrow\quad
- \Gamma\vdash_{\BX,\,\catset_{2M}(A)} S .
-\]
-\end{theorem}
-\begin{proof}
-Mark a successful derivation as above. All lexical categories and $S$
+typst \<open>
+*Small model.* Even with crossed composition, all exposed labels can be chosen from the depth domain over the input alphabet.
+
+@{theorem small_model_property}
+
+_Proof._ Mark a successful derivation as above. All lexical categories and $S$
 are fixed by $H$. Replay yields the original judgement with exposed labels
-of depth at most $2|N|\le 2M$. Forgetting the restriction gives the converse.
+of depth at most $2|N| <= 2M$. Forgetting the restriction gives the converse.
 For $n=0$ neither judgement has a derivation.
-\end{proof}
+ $square.stroked$
+
 The bound is computed without knowing a skeleton. Its coefficient two
 comes from local compression. The estimate on the number of marks is
 deliberately coarse.

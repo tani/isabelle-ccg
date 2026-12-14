@@ -301,5 +301,42 @@ corollary entries_checked:
   unfolding parse_entries_def check_entries_def by (rule parse_tree_sound)
 
 export_code open parse_entries check_entries conclusion in Scala module_name CCG file_prefix CCG
+
+(*>*)
+
+section \<open>Parsing with derivation trees\<close>
+
+typst \<open>
+The Boolean procedure decides membership. A parser must also recover a
+witness. A leaf records the chosen lexical category. A binary node stores
+the immediate result of the rule and its children in surface order. Each
+unary node records one raising, including those collapsed during search.
+
+To restore a raising block, peel the target backwards until the source is
+reached. Reversing these steps constructs the unary nodes in order. For a
+binary rule, keep the first successful split and the two child witnesses.
+The same finite domains suffice for this construction.
+
+@{theorem tree_existence}
+
+This equivalence concerns a fixed sequence of categories. With an ambiguous
+lexicon, a licensed tree must also match its frontier to the input words,
+position by position.
+
+@{theorem licensed_tree_existence}
+
+The next two statements distinguish the validity of a particular returned
+tree from the existence of a successful return value.
+
+@{theorem parse_tree_sound}
+
+@{theorem tree_parser_correct}
+
+In particular, @{thm parse_tree_iff}. The interactive parser checks the
+returned tree against the requested goal and lexical choices. A stopped
+search gives no verdict.
+\<close>
+
+(*<*)
 end
 (*>*)

@@ -1,20 +1,11 @@
 (*<*)
 theory Categories
-  imports Main
+  imports Typst
 begin
 (*>*)
 
-text \<open>
-\thispagestyle{plain}\noindent
-{\sffamily\small\color{accent}\bfseries FORMAL LANGUAGES \quad / \quad ISABELLE/HOL}\par
-\vspace{7pt}
-\noindent{\fontsize{23}{27}\selectfont\bfseries Decidability of categorial grammars\\
-with unrestricted type raising\par}
-\vspace{6pt}
-{\color{accent}\hrule height 1pt}
-\vspace{11pt}
-\noindent\textbf{Abstract.}
-Type raising lets a constituent acquire an arbitrarily large category
+typst \<open>
+*Abstract.* Type raising lets a constituent acquire an arbitrarily large category
 without consuming another word. We give effective finite search spaces
 for three calculi that admit this operation in both directions. Application
 alone needs only the subcategories of the input and goal. Harmonic
@@ -24,42 +15,37 @@ marked categories. Two frames suffice on each such interval, and this
 constant is sharp for preservation of all scanner endpoints. The resulting
 decision procedures handle finite lexical ambiguity and are verified in
 Isabelle/HOL.
-
 \<close>
 
 section \<open>The decision problem\<close>
 
-text \<open>
-Fix a list $\Gamma=C_1,\ldots,C_n$ of lexical categories and a goal $S$.
+typst \<open>
+Fix a list $Gamma = C_1, dots.h, C_n$ of lexical categories and a goal $S$.
 Can adjacent constituents combine to yield $S$? A binary step shortens
 the list. An unrestricted unary step, such as
-\[
-  Y\ \longmapsto\ X/(X\bs Y),
-\]
-can use \emph{any} category $X$ and can be repeated. Thus the length of
+$
+  Y ↦ X slash (X backslash Y),
+$
+can use _any_ category $X$ and can be repeated. Thus the length of
 the input alone bounds neither the number of unary steps nor the size of
 their labels.
 
-For example, put $R=T/(T\bs N)$ and $R'=U/(U\bs R)$, with distinct atoms.
-A lexical functor $S/R'$ followed by $N$ accepts its argument after two
+For example, put $R=T slash (T backslash N)$ and $R'=U slash (U backslash R)$, with distinct atoms.
+A lexical functor $S slash R'$ followed by $N$ accepts its argument after two
 successive raisings. Deleting repeated raisings indiscriminately would
 lose precisely this use of the lexicon.
 
-\topic{Three bounds}
-Write $V_0$ for all input and goal subcategories, $V_1$ for their one-step
+*Three bounds.* Write $V_0$ for all input and goal subcategories, $V_1$ for their one-step
 slash closure, and $M=9n+|V_0|$. The labels exposed to binary rules can
 be restricted as follows.
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Calculus & Rules added to application and raising & Sufficient domain\\
-\midrule
-$\T$ & None & $V_0$\\
-$\B$ & Harmonic composition & $V_1$\\
-$\BX$ & Harmonic and crossed composition & Depth at most $2M$\\
-\bottomrule
-\end{tabular}
-\end{center}
+
+#table(columns: (auto, 1fr, auto),
+  table.header([*Mode*], [*Composition*], [*Domain*]),
+  [T], [None], $V_0$,
+  [TB], [Harmonic], $V_1$,
+  [TBX], [Harmonic and crossed], [Depth at most $2 M$],
+)
+
 The proof separates a common finite search from two completeness arguments.
 The final step quantifies over lexical assignments. All three decisions
 are executable even if the underlying sets of words and atoms are infinite.

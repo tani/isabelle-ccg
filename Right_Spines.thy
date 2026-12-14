@@ -4,46 +4,38 @@ theory Right_Spines
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Crossing and right spines\<close>
 
-text \<open>
-The sequence $Y/Z,\ X\bs Y,\ Z$ derives $X$ by backward crossed
+typst \<open>
+The sequence $Y slash Z, X backslash Y, Z$ derives $X$ by backward crossed
 composition followed by forward application. The analogous harmonic
-contraction would have to apply $Y/Z$ to $Z$. Those two constituents
-are separated by $X\bs Y$. The contraction therefore fails to preserve
+contraction would have to apply $Y slash Z$ to $Z$. Those two constituents
+are separated by $X backslash Y$. The contraction therefore fails to preserve
 adjacency. This observation invalidates the proof by contraction. It
 does not settle whether a smaller vocabulary could suffice.
-
 \<close>
 
 subsection \<open>A scanner for raising\<close>
 
-text \<open>
-A frame $f=(d,U)$ acts on $C$ by $f[C]=U\slsh dC$. Let
-$\bar f=(\bar d,U)$ and extend the action to words by
-$(uv)[C]=u[v[C]]$. The empty word acts as the identity.
-A raising prefixes exactly $f\bar f$ to the right spine.
+typst \<open>
+A frame $f=(d,U)$ acts on $C$ by $f[C]=U slash_d C$. Let
+$overline(f)=(overline(d),U)$ and extend the action to words by
+$(u v)[C]=u[v[C]]$. The empty word acts as the identity.
+A raising prefixes exactly $f overline(f)$ to the right spine.
 
-Use a state $\emp$ for a fresh pair and a state $\langle f\rangle$ when
+Use a state $bot$ for a fresh pair and a state $chevron.l f chevron.r$ when
 the next frame must be $f$. The transitions are
-\[
- \emp\xrightarrow{f}\langle\bar f\rangle,
- \qquad
- \langle f\rangle\xrightarrow{f}\emp .
-\]
-All other transitions are undefined. Write $\scan(s,w,t)$ for a successful
+$
+  bot arrow.r^f chevron.l overline(f) chevron.r, quad chevron.l f chevron.r arrow.r^f bot .
+$
+All other transitions are undefined. Write $op("Scan")(s,w,t)$ for a successful
 run. There are two kinds of state, but the pending frame carries data.
 Induction on a word gives the concatenation law
-\[
- \scan(s,uv,t)\ \Longleftrightarrow\
- \exists r.\ \scan(s,u,r)\land\scan(r,v,t).
-\]
-Consequently $A\reach C$ iff $C=w[A]$ for some word $w$ taking $\emp$
-to $\emp$. The reverse implication removes the first matched pair and
+$
+  op("Scan")(s,u v,t) <==> exists r. op("Scan")(s,u,r) and op("Scan")(r,v,t).
+$
+Consequently $A scripts(≼)_"T" C$ iff $C=w[A]$ for some word $w$ taking $bot$
+to $bot$. The reverse implication removes the first matched pair and
 uses induction on the length of the remaining word.
 \<close>
 
@@ -115,27 +107,22 @@ qed
 
 subsection \<open>Two frames suffice\<close>
 
-text \<open>
+typst \<open>
 Leave words of length at most two unchanged. For a longer word set
-\[
-  \co(abcw)=
-  \begin{cases}
-     \co(cw)& b=\bar a,\\
-     \co(aw)& b\ne\bar a .
-  \end{cases}
-\]
-\begin{lemma}[Interval compression]
-The word $\co(w)$ uses only frames of $w$, has length at most two,
+$
+  kappa(a b c w) = cases(kappa(c w) & b = overline(a) , kappa(a w) & b != overline(a) .)
+$
+
+*Lemma (Interval compression).* The word $kappa(w)$ uses only frames of $w$, has length at most two,
 and preserves every successful run from $s$ to $t$.
-\end{lemma}
-\begin{proof}
-Each recursive call deletes two frames. When $b=\bar a$, a fresh run
-consumes $ab$ as a pair. A pending run must first consume $a$, then
-match $b$ with $c$, forcing $c=\bar b=a$. Retaining $c$ thus has the
-same effect as reading $abc$. When $b\ne\bar a$, a successful run
-must enter pending and then consume $bc$ as a pair. Retain $a$ alone.
+
+_Proof._ Each recursive call deletes two frames. When $b=overline(a)$, a fresh run
+consumes $a b$ as a pair. A pending run must first consume $a$, then
+match $b$ with $c$, forcing $c=overline(b)=a$. Retaining $c$ thus has the
+same effect as reading $a b c$. When $b != overline(a)$, a successful run
+must enter pending and then consume $b c$ as a pair. Retain $a$ alone.
 Induction finishes the argument.
-\end{proof}
+ $square.stroked$
 \<close>
 
 (*<*)
@@ -176,9 +163,8 @@ proof -
 qed
 (*>*)
 
-text \<open>
-\topic{Sharpness}
-The word $aa$ takes $\langle a\rangle$ to $\langle\bar a\rangle$.
+typst \<open>
+*Sharpness.* The word $a a$ takes $chevron.l a chevron.r$ to $chevron.l overline(a) chevron.r$.
 The empty word cannot change state. One frame would end fresh.
 This proves a lower bound of two for this local preservation requirement.
 \<close>

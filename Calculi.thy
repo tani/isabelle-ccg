@@ -7,50 +7,40 @@ context includes category_syntax
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Categories and rules\<close>
 
-text \<open>
-Let $\mathcal A$ be a set of atoms with decidable equality. A category is
+typst \<open>
+Let $cal(A)$ be a set of atoms with decidable equality. A category is
 a finite term
-\[
-     C ::= p\ \mid\ C/C\ \mid\ C\bs C,\qquad p\in\mathcal A .
-\]
-In both $X/Y$ and $X\bs Y$, the result is $X$ and the argument is $Y$.
-Write $X\slsh dY$ for either slash, where $d$ is a direction and $\bar d$
-its opposite. A judgement $\Gamma\vdash_m C$ uses each member of $\Gamma$
-once, in order. Its only axiom is $[C]\vdash_m C$. There is no empty axiom.
-
+$
+  C ::= p quad | quad C slash C quad | quad C backslash C, quad p in cal(A).
+$
+In both $X slash Y$ and $X backslash Y$, the result is $X$ and the argument is $Y$.
+Write $X slash_d Y$ for either slash, where $d$ is a direction and $overline(d)$
+its opposite. A judgement $Gamma tack.r_m C$ uses each member of $Gamma$
+once, in order. Its only axiom is $[C] tack.r_m C$. There is no empty axiom.
 \<close>
 
 subsection \<open>The eight rules\<close>
 
-text \<open>
-In the display below, $A\quad B$ denotes adjacent derivations with conclusions
+typst \<open>
+In the display below, $A quad B$ denotes adjacent derivations with conclusions
 $A$ and $B$. The conclusion of a binary rule covers their concatenated
 spans in the displayed order. A unary rule leaves its span unchanged.
-\[
-\renewcommand{\arraystretch}{2.2}
-\begin{array}{lcc}
- & \text{Forward} & \text{Backward}\\[-4pt]
-\text{Application}
- & \rulepair{X/Y}{Y}{X} & \rulepair{Y}{X\bs Y}{X}\\
-\text{Raising}
- & \dfrac{Y}{X/(X\bs Y)} & \dfrac{Y}{X\bs(X/Y)}\\
-\text{Harmonic}
- & \rulepair{X/Y}{Y/Z}{X/Z} & \rulepair{Y\bs Z}{X\bs Y}{X\bs Z}\\
-\text{Crossed}
- & \rulepair{X/Y}{Y\bs Z}{X\bs Z} & \rulepair{Y/Z}{X\bs Y}{X/Z}
-\end{array}
-\]
-The first two rows define $\T$. Adding the third gives $\B$, and adding
-both composition rows gives $\BX$. The code treats both directions at
+
+#table(columns: (1fr, 1fr, 1fr), align: (left, center, center),
+  table.header([*Rule*], [*Forward*], [*Backward*]),
+  [Application], $display(frac(X slash Y quad Y, X))$, $display(frac(Y quad X backslash Y, X))$,
+  [Raising], $display(frac(Y, X slash (X backslash Y)))$, $display(frac(Y, X backslash (X slash Y)))$,
+  [Harmonic], $display(frac(X slash Y quad Y slash Z, X slash Z))$, $display(frac(Y backslash Z quad X backslash Y, X backslash Z))$,
+  [Crossed], $display(frac(X slash Y quad Y backslash Z, X backslash Z))$, $display(frac(Y slash Z quad X backslash Y, X slash Z))$,
+)
+
+The first two rows define $"T"$. Adding the third gives $"TB"$, and adding
+both composition rows gives $"TBX"$. The code treats both directions at
 once. The primary functor has direction $d$, the secondary functor has
 direction $e$, and the result inherits $e$. Harmonic composition requires
-$d=e$. Crossing requires $d\ne e$.
+$d=e$. Crossing requires $d != e$.
 \<close>
 
 (*<*)

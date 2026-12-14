@@ -4,35 +4,25 @@ theory Normalization
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Normalization without crossing\<close>
 
-text \<open>
+typst \<open>
 A functor produced by raising may be applied immediately. With
-$\mathcal D:Y$ and $\mathcal E:X\bs Y$, the detour
-\[
- \rulepair{\dfrac{\mathcal D:Y}{X/(X\bs Y)}}{\mathcal E:X\bs Y}{X}
- \quad\rightsquigarrow\quad
- \rulepair{\mathcal D:Y}{\mathcal E:X\bs Y}{X}
-\]
+$cal(D):Y$ and $cal(E):X backslash Y$, the detour
+$
+  frac(frac(cal(D): Y, X slash (X backslash Y)) quad cal(E): X backslash Y, X) quad ⇝ quad frac(cal(D): Y quad cal(E): X backslash Y, X)
+$
 exchanges the active side and preserves the lexical order. Harmonic
 composition admits a second contraction.
-\[
- \rulepair{\rulepair{X/Y}{Y/Z}{X/Z}}{Z}{X}
- \quad\rightsquigarrow\quad
- \rulepair{X/Y}{\rulepair{Y/Z}{Z}{Y}}{X}.
-\]
+$
+  frac(frac(X slash Y quad Y slash Z, X slash Z) quad Z, X) quad ⇝ quad frac(X slash Y quad frac(Y slash Z quad Z, Y), X).
+$
 The backward cases reverse the order throughout.
 
-\begin{lemma}[Admissibility of application]
-For $m\in\{\T,\B\}$ every derivation can be rearranged so that each
+*Lemma (Admissibility of application).* For $m in {"T","TB"}$ every derivation can be rearranged so that each
 application uses a primary functor in $V_0$.
-\end{lemma}
-\begin{proof}
-Call a derivation satisfying this restriction normal. To combine two
+
+_Proof._ Call a derivation satisfying this restriction normal. To combine two
 normal premises, induct on their total number of raisings and compositions.
 If the primary label lies in $V_0$, apply directly. Otherwise the primary
 cannot end in a lexical axiom or an application, since both have conclusions
@@ -42,7 +32,7 @@ the secondary functor with the last argument, then combine the result
 with the primary functor. The first call introduces no extra raising or
 composition, so the measure for the second call is also strictly smaller.
 Induction on the original derivation now normalizes all applications.
-\end{proof}
+ $square.stroked$
 \<close>
 
 (*<*)

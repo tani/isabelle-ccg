@@ -4,55 +4,48 @@ theory Compression
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Compressing a marked category\<close>
 
-text \<open>
+typst \<open>
 Fix a finite set of categories $N$ called marks, a finite alphabet $A$,
-and a default atom $p_0\in A$. A mark denotes a whole category value.
+and a default atom $p_0 in A$. A mark denotes a whole category value.
 Equal subterms therefore receive the same treatment regardless of where
 they occur. We construct one map $H$ for all raising blocks simultaneously.
-
 \<close>
 
 subsection \<open>Cutting at the next mark\<close>
 
-text \<open>
+typst \<open>
 Set $H(C)=p_0$ for unmarked $C$. Keep a marked atom in $A$ and
 replace any other atom by $p_0$. For a marked compound, descend its right
 spine to the first proper marked suffix $B$, or to the terminal atom if
 there is none. This gives $C=u[B]$ with $u$ nonempty. Map the payloads
-of $u$ by $H$, writing $H_*u$ for the result, and define
-\[
-           H(C)=\co(H_*u)[H(B)] .
-\]
+of $u$ by $H$, writing $H_∗ u$ for the result, and define
+$
+  H(C) = kappa(H_∗ u)[H(B)].
+$
 Every payload and the boundary are strict subterms. The implementation
 uses structural recursion to gather the segment and its transformed
-boundary together. If $C=X\slsh dY$ and $C,Y\in N$, then $u$ has a single
+boundary together. If $C=X slash_d Y$ and $C,Y in N$, then $u$ has a single
 frame. Hence
-\begin{equation}
- H(X\slsh dY)=H(X)\slsh d H(Y). \label{eq:rigidity}
-\end{equation}
+$
+  H(X slash_d Y) = H(X) slash_d H(Y).
+$
 In particular $H$ fixes $C$ whenever its subcategories are all marked
 and its atoms belong to $A$.
 
-\begin{lemma}[Preservation across marks]
-If $C,D\in N$ and $D\reach C$, then $H(D)\reach H(C)$.
-\end{lemma}
-\begin{proof}
-Strengthen the claim to an arbitrary run $\scan(s,w,t)$ with $C=w[D]$.
-We seek $v$ with $H(C)=v[H(D)]$ and $\scan(H_*s,v,H_*t)$, mapping
-pending payloads and fixing $\emp$. For $w$ empty take $v$ empty.
-Otherwise cut $w=uz$ at the next mark. Such a mark exists since $D$
+*Lemma (Preservation across marks).* If $C,D in N$ and $D scripts(≼)_"T" C$, then $H(D) scripts(≼)_"T" H(C)$.
+
+_Proof._ Strengthen the claim to an arbitrary run $op("Scan")(s,w,t)$ with $C=w[D]$.
+We seek $v$ with $H(C)=v[H(D)]$ and $op("Scan")(H_∗ s,v,H_∗ t)$, mapping
+pending payloads and fixing $bot$. For $w$ empty take $v$ empty.
+Otherwise cut $w=u z$ at the next mark. Such a mark exists since $D$
 is marked. Split the run there. Mapping payloads preserves the first
 run because $H$ preserves equality and commutes with direction reversal
 on frames. Compress it by the interval lemma. Apply induction to the
 strictly shorter $z$ and concatenate the runs at the mapped intermediate
-state. Taking $s=t=\emp$ gives the result.
-\end{proof}
+state. Taking $s=t=bot$ gives the result.
+ $square.stroked$
 \<close>
 
 (*<*)
@@ -166,12 +159,12 @@ lemma compression_preserves_raising:
 
 subsection \<open>Depth from rank\<close>
 
-text \<open>
-For structural size $|C|$ define $\rho(C)=|\{D\in N:|D|\le |C|\}|$.
+typst \<open>
+For structural size $|C|$ define $rho(C)=|{D in N:|D| <= |C|}|$.
 If $C$ is marked, every strict subterm has smaller rank because the mark
 $C$ itself has been lost. Thus induction on size bounds the slash depth of
-$H(C)$ by $2\rho(C)$. Indeed the boundary and all surviving payloads
-have depth at most $2(\rho(C)-1)$ and at most two frames are prefixed.
+$H(C)$ by $2 rho(C)$. Indeed the boundary and all surviving payloads
+have depth at most $2(rho(C)-1)$ and at most two frames are prefixed.
 Atoms and unmarked values have depth zero.
 \<close>
 

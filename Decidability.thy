@@ -4,45 +4,36 @@ theory Decidability
 begin
 (*>*)
 
-text \<open>
-\startpage
-\<close>
-
 section \<open>Decidability\<close>
 
-text \<open>
+typst \<open>
 Let $L$ be a function assigning a finite list of categories to each
-word. A string $w=w_1\cdots w_n$ is grammatical at $S$ in mode $m$ if
-\[
- \exists C_1\in L(w_1),\ldots,C_n\in L(w_n).\quad
- C_1,\ldots,C_n\vdash_m S .
-\]
+word. A string $w=w_1 dots.c w_n$ is grammatical at $S$ in mode $m$ if
+$
+  exists C_1 in L(w_1), dots.h, C_n in L(w_n). quad C_1, dots.h, C_n tack.r_m S .
+$
 The lists may overlap or be empty. The empty string has one empty
 lexical assignment, which cannot derive a category.
 
-\begin{corollary}[Fixed lexical assignment]
-For each $m\in\{\T,\B,\BX\}$, the relation $\Gamma\vdash_m S$ is decidable.
-\end{corollary}
-\begin{proof}
-Choose the finite domain supplied by Theorem 1, 2 or 3, respectively.
-It contains $S$. Use the finite search lemma with fuel $|\Gamma|$.
+*Corollary (Fixed lexical assignment).* For each $m in {"T","TB","TBX"}$, the relation $Gamma tack.r_m S$ is decidable.
+
+_Proof._ Choose the finite domain supplied by @{ref subformula_property}, @{ref harmonic_vocabulary} or @{ref small_model_property}, respectively.
+It contains $S$. Use the finite search lemma with fuel $| Gamma |$.
 For the depth domain, recursively enumerate atoms and both slash
 constructors over smaller depths, passing each candidate to a predicate.
-This computes existential quantification over $\catset_{2M}(A)$ without
+This computes existential quantification over $cal(C)_(2M)(A)$ without
 first materializing that set. Soundness and completeness identify the
 result with the unrestricted judgement.
-\end{proof}
+ $square.stroked$
 
-\begin{corollary}[Finite lexical ambiguity]
-Grammaticality is decidable in all three calculi for every computable
+*Corollary (Finite lexical ambiguity).* Grammaticality is decidable in all three calculi for every computable
 finite-valued lexicon.
-\end{corollary}
-\begin{proof}
-Enumerate the Cartesian product of the lexical lists and accept as soon
+
+_Proof._ Enumerate the Cartesian product of the lexical lists and accept as soon
 as a fixed assignment succeeds. By induction on the input, the enumerated
 lists are exactly those with one licensed category at each position.
 The preceding corollary decides each test, and the product is finite.
-\end{proof}
+ $square.stroked$
 \<close>
 
 (*<*)
@@ -136,25 +127,25 @@ declare [[show_question_marks = false]]
 
 subsection \<open>What the formal statements assert\<close>
 
-text \<open>
+typst \<open>
 The mathematical specification uses a pointwise relation between words
 and categories. The parser constructs the assignments and runs
 the bounded test. Isabelle prints their equivalences as follows.
-\begin{center}
-\begin{tabular}{l}
-@{thm decide_iff}\\[3pt]
-@{thm Cgt}\\[3pt]
-@{thm Cgtb}\\[3pt]
-@{thm Cgtbbx}
-\end{tabular}
-\end{center}
+
+@{theorem decide_iff}
+
+@{theorem Cgt}
+
+@{theorem Cgtb}
+
+@{theorem Cgtbbx}
+
 Termination comes from finite enumeration and recursion on depth, span
 fuel and the structure of a proposed category. It does not follow merely
 from expressing a proposition as a Boolean in HOL.
 
-\topic{Cost}
-If $D_k$ counts generated entries, including duplicates, then
-$D_0=|A|$ and $D_{k+1}=D_k+2D_k^2$. The depth search can thus be doubly
+*Cost.* If $D_k$ counts generated entries, including duplicates, then
+$D_0=|A|$ and $D_(k+1)=D_k+2D_k^2$. The depth search can thus be doubly
 exponential in its depth parameter. This estimate concerns the enumerator alone.
 A lower bound for recognition would require a separate argument.
 \<close>

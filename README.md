@@ -1,73 +1,54 @@
 # 無制限の型上げを持つ範疇文法の決定可能性
 
-[導出木デモ](https://tani.github.io/isabelle-ccg/) ·
-[論文 HTML](https://tani.github.io/isabelle-ccg/article.html) ·
-[Isabelle HTML](https://tani.github.io/isabelle-ccg/theories/Unsorted/Categorial/index.html) ·
-[解析器の証明](Tree_Parser.thy) · [論文 PDF](output/categorial.pdf)
+[論文を読む（HTML）](https://tani.github.io/isabelle-ccg/article.html) ·
+[PDF](https://tani.github.io/isabelle-ccg/categorial.pdf) ·
+[Isabelle 理論ブラウザ](https://tani.github.io/isabelle-ccg/theories/Unsorted/Categorial/index.html) ·
+[導出木デモ](https://tani.github.io/isabelle-ccg/)
 
 [tani/lean-ccg の afc691a](https://github.com/tani/lean-ccg/tree/afc691a8704eddae4fd4914a0b687d4dfd9059ab)
-をもとにした Isabelle2026 / HOL の独立セッション。英語論文は `output/categorial.pdf`。
-本文の原稿、数学的定義、Isar 証明は同じ理論ファイルに収めた。
-`document/root.tex` は組版を担当する。論文の第8節の判定定理と付録Bの対応表は Isabelle の
-antiquotation を使っている。本文の数式と証明の解説は手で記述した。
+をもとに、3体系の決定可能性を Isabelle/HOL で証明した。
+英語論文 *Decidability of categorial grammars with unrestricted type raising* は
+[Isabelle/Typst](https://github.com/tani/isabelle-typst) で組版する。
+論文の本文と Isar 証明は同じ `.thy` ファイルにあり、定理の枠内には Isabelle が検査した命題が入る。
 
-## 導出木の構成
+## 論文のビルド
 
-デモでは各行に語と範疇を入力する。たとえば TB で目標を `S/NP` とし、次の2行を入力すると、
-Alice の型上げと likes との前向き調和合成で目的語を待つ構成素が得られる。
+Nix の `nix-command` と `flakes` を有効にし、リポジトリのルートで実行する。
 
-```text
-Alice : NP
-likes : (S\NP)/NP
+```sh
+nix develop -c scripts/export.sh --paper
 ```
 
-語彙の候補は `|` で区切る。スラッシュを重ねる場合は括弧で結合を明示する。
-導出線を選ぶと規則と前提が表示され、SVG として保存できる。
-
-新しい理論 `Tree_Parser.thy` は既存の判定関数を変更せずに、語順に並んだ葉、
-型上げ1回につき1個の単項節点、二項規則の直後の範疇を記録した導出木を返す。
-最初に見つかった木を1本返す。一般の交差合成では、局所探索を使い切った後に深さ制限探索へ進む。
-
-| 定理 | 内容 |
+| 出力 | 内容 |
 |---|---|
-| `tree_existence` | 指定した葉と結論を持つ正しい木が存在することと無制限の導出可能性が同値 |
-| `derive_tree_iff` | 固定された範疇列で木の構成が成功することと `decide` が同値 |
-| `parse_tree_sound` | 返された木は全規則、辞書、語順、目標を満たす |
-| `licensed_tree_existence` | 辞書に適合する木の存在と `grammatical` が同値 |
-| `parse_tree_iff`, `tree_parser_correct` | 木を返す解析器の成功と `parse` および `grammatical` が同値。T、TB、TBX でそれぞれ Cgt、Cgtb、Cgtbbx に対応 |
+| `output/categorial.pdf` | 印刷用の論文 |
+| `output/categorial/index.html` | 同じ原稿から作った HTML。数式は SVG として埋め込む |
+| `output/categorial/` | 再組版用の Typst ソース、Isabelle の出力データ、ライセンスと第三者の通知 |
 
-## GitHub Actions とローカル再現
+`flake.lock` で Isabelle/HOL、Typst、Isabelle/Typst のリビジョンを固定している。
+コンポーネントの登録先はプロジェクト内の `build/home`。普段の Isabelle の設定は変更しない。
+Nix を使わない場合は Isabelle2025-2 または Isabelle2026 と Typst 0.14.2 を PATH に置き、
+`ISABELLE_TYPST_SRC` に [固定版のソース](https://github.com/tani/isabelle-typst/tree/ad39f8aa4017a6652cd3fb6bcfabacd89c62468d)
+の絶対パスを指定して `scripts/export.sh --paper` を実行する。
 
-`main` の更新時に、全理論を検査し、Isabelle の HTML 文書と Scala コードを生成して
-Scala.js にリンクする。テスト後に GitHub Pages に配布する。プルリクエストでは検査のみを実行する。
-論文の可視ブロックは Pandoc で数式を含む HTML（MathML）にも変換する。論文 PDF はリポジトリ内の版を配布する。
-Pages の公開元には GitHub Actions を指定する。
+### 原稿の編集
 
-CI とローカルで同じ `flake.lock` を使う。Nix の `nix-command` と `flakes` を有効にしておく。
-`flake.nix` は HOL ヒープを含む Nixpkgs の Isabelle2025-2 を提供する。
-初版 PDF の組版には Isabelle2026 を使った。
+節の見出しには Isabelle の `section`、本文には `typst` を使う。
+たとえば [Decidability.thy](Decidability.thy) では、次のように証明済みの定理を参照できる。
 
-```sh
-nix build --no-link .#isabelle
-nix shell .#isabelle -c isabelle version
-nix shell .#isabelle -c scripts/export.sh
+```isabelle
+typst \<open>
+For the harmonic case, see @{ref harmonic_vocabulary}.
+
+@{theorem Cgtb}
+\<close>
 ```
 
-デモの構築には `nix develop` で Scala CLI、Pandoc、Python 3、Node.js も導入する。
-ブラウザテストには Chrome が必要。場所が異なる場合は `CHROME_PATH` を設定する。
-
-```sh
-nix develop
-scripts/link.sh
-node web/tests/parser.mjs
-npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
-node web/tests/browser.mjs
-python3 -m http.server --directory build/site 8080
-```
-
-`build/site/CCG.scala` は Isabelle の出力そのもの。入力構文の読み取りと描画は証明の対象外である。
-Web Worker は `parse_entries` の結果を `check_entries` で再検査する。計算を停止した場合や
-15秒の制限に達した場合は未判定と表示する。Isabelle の解析器自体には時間制限を設けていない。
+`@{theorem ...}` は番号付きの命題、`@{ref ...}` はその番号へのリンク、
+`@{thm ...}` は文中に置く命題を生成する。手書きの解説と数式には Typst 記法を使う。
+`(*<*)` と `(*>*)` の間の証明も検査されるが、論文には表示されない。
+組版の設定は [root.typ](document/root.typ)、HTML のスタイルは [style.css](document/style.css) にある。
+生成先の `output/` は再ビルド時に上書きされる。
 
 ## 3つの主張
 
@@ -90,7 +71,7 @@ M = 9n + |V₀| とする。深さ制限には V₀ に現れる原子だけを�
 
 ## 読み方と構成
 
-まず Isabelle/jEdit で `Calculi.thy` の8規則と `Decidability.thy` の末尾を読む。
+証明を追うには、理論ブラウザで `Calculi.thy` の8規則と `Decidability.thy` の末尾を読む。
 証明の分岐点は `Derivations.thy` の有界導出である。
 
 | 論文 | 理論 | 内容 |
@@ -101,7 +82,8 @@ M = 9n + |V₀| とする。深さ制限には V₀ に現れる原子だけを�
 | 第5–7節 | Right_Spines, Compression, Small_Model | フレームの走査、圧縮写像 H、印の個数と深さの上界 |
 | 第8節 | Decidability | 3体系の有限探索と辞書の曖昧性 |
 | 付録A | Optimizations, Examples | 符号付き出現回数、2語以下の特例、22件の計算例と1件の導出例 |
-| 付録B | Code_Export | 定理名の対応表と Standard ML の出力 |
+| 付録B | Tree_Parser | 導出木の存在と判定定理の対応、解析器の健全性と完全性 |
+| 付録C | Code_Export | 定理名の対応表と Standard ML の出力 |
 
 ### 記法と改名
 
@@ -124,21 +106,58 @@ TBX では最初に V₁ を試し、3語以上で失敗した場合にだけ深
 後者は領域を逐次列挙する。重複を含む候補数は D₀ = |A|、Dₖ₊₁ = Dₖ + 2Dₖ² なので、
 深さに対して二重指数規模となりうる。大きな否定例では実行時間に注意されたい。
 
-## 再現手順
+## 導出木の構成
 
-Isabelle2026 と通常の TeX Live 環境を用意し、ROOT のあるディレクトリで実行する。
-HOL 以外のセッションや AFP は不要。文書には pdfLaTeX、mathpazo、helvet、Latin Modern、
-booktabs、microtype、titlesec、fancyhdr、ulem 等を使う。
+デモでは各行に語と範疇を入力する。たとえば TB で目標を `S/NP` とし、次の2行を入力すると、
+Alice の型上げと likes との前向き調和合成で目的語を待つ構成素が得られる。
 
-```sh
-isabelle build -o threads=1 -D .
-isabelle build_log -v -T Categorial.Decidability Categorial
-isabelle build_log -v -T Categorial.Code_Export Categorial
+```text
+Alice : NP
+likes : (S\NP)/NP
 ```
 
-ビルドで `output/categorial.pdf` が生成される。
-`(*<*)` と `(*>*)` は文書上で隠す範囲を指定する。範囲内の証明も検査される。
-`thm_oracles` は主定理のオラクル依存を表示する。
+語彙の候補は `|` で区切る。スラッシュを重ねる場合は括弧で結合を明示する。
+導出線を選ぶと規則と前提が表示され、SVG として保存できる。
+
+[Tree_Parser.thy](Tree_Parser.thy) は既存の判定関数を変更せずに、語順に並んだ葉、
+型上げ1回につき1個の単項節点、二項規則の直後の範疇を記録した導出木を返す。
+最初に見つかった木を1本返す。一般の交差合成では、局所探索を使い切った後に深さ制限探索へ進む。
+
+| 定理 | 内容 |
+|---|---|
+| `tree_existence` | 指定した葉と結論を持つ正しい木が存在することと無制限の導出可能性が同値 |
+| `derive_tree_iff` | 固定された範疇列で木の構成が成功することと `decide` が同値 |
+| `parse_tree_sound` | 返された木は全規則、辞書、語順、目標を満たす |
+| `licensed_tree_existence` | 辞書に適合する木の存在と `grammatical` が同値 |
+| `parse_tree_iff`, `tree_parser_correct` | 木を返す解析器の成功と `parse` および `grammatical` が同値。T、TB、TBX でそれぞれ Cgt、Cgtb、Cgtbbx に対応 |
+
+## デモと理論ブラウザのビルド
+
+`--paper` を外すと Isabelle の理論ブラウザも生成する。以下の手順で論文からデモと理論へのリンクも使える。
+ローカルの確認先は <http://127.0.0.1:8080/article.html>。
+
+```sh
+nix develop
+scripts/export.sh
+scripts/link.sh
+node web/tests/parser.mjs
+node web/serve.mjs
+```
+
+ブラウザテストはサーバーを自動で起動する。Chrome の場所が異なる場合は `CHROME_PATH` を設定する。
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
+node web/tests/browser.mjs
+```
+
+[GitHub Actions](.github/workflows/pages.yml) は証明、論文、Scala.js デモをビルドし、
+ブラウザで定理へのリンクと導出木を検査する。論文と再組版用ファイルは `categorial-paper` に保存する。
+`main` への push 後、検査に成功した `build/site/` を GitHub Pages に公開する。
+
+`build/site/CCG.scala` は Isabelle の出力そのもの。入力構文の読み取りと描画は証明の対象外である。
+Web Worker は `parse_entries` の結果を `check_entries` で再検査する。計算を停止した場合や
+15秒の制限に達した場合は未判定と表示する。Isabelle の解析器自体には時間制限を設けていない。
 
 ### Standard ML
 
@@ -146,18 +165,9 @@ isabelle build_log -v -T Categorial.Code_Export Categorial
 
 ```sh
 (cd sml && poly --script test.ML)
-isabelle export -n -d . -O out -x '*:code/CCG.ML' Categorial
+USER_HOME="$PWD/build/home" isabelle export -n -d . -O out -x '*:code/CCG.ML' Categorial
 cmp out/Categorial.Code_Export/code/CCG.ML sml/CCG.ML
 ```
 
 `check_string` は範疇列、`parse_string` は辞書と単語列を受け取る。`full_string` は深さ制限探索を直接実行する。
 具体的な引数の順序と用例は `sml/test.ML` にある。
-
-## 検証記録
-
-- 初版は Isabelle2026 で14理論と Isabelle Document のビルドに成功。並列度は1。特に nested の検査はメモリを使う。
-- Cgt、Cgtb、Cgtbbx、decide_iff、3つの有限領域定理、two_frames_necessary、optimized_decision のオラクル依存は空。
-- Examples の22件を code_simp で証明。さらに nonadjacent では後向き交差合成と前向き適用を明示して3語の例を証明した。
-- 生成された Standard ML で、同じ3語の例と深さ制限探索を含む11件が Poly/ML 5.9.2 で成功。
-- 生成環境には ulem がなかったため、使っていない取り消し線命令に対してのみ、呼び出し時にエラーになる代替定義を用いた。
-  通常の再ビルドには TeX Live の ulem を使用する。配布ソースには代替定義を含めていない。

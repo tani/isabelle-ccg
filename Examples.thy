@@ -61,20 +61,17 @@ lemma full_path: "depth_bounded_search TBX [x / y, y] x" by code_simp
 
 subsection \<open>A separating example\<close>
 
-text \<open>
-With distinct atoms $X,Y,Z$, the input $X/Y,\ Y\bs Z$ has the same
-signed counts as either $X/Z$ or $X\bs Z$. The checked examples give
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Mode & Target & Decision\\
-\midrule
-$\B$ & $X\bs Z$ & reject\\
-$\BX$ & $X\bs Z$ & accept\\
-$\BX$ & $X/Z$ & reject\\
-\bottomrule
-\end{tabular}
-\end{center}
+typst \<open>
+With distinct atoms $X,Y,Z$, the input $X slash Y, Y backslash Z$ has the same
+signed counts as either $X slash Z$ or $X backslash Z$. The checked examples give
+
+#table(columns: (1fr, 1fr, 1fr),
+  table.header([*Mode*], [*Target*], [*Decision*]),
+  [TB], $X backslash Z$, [Reject],
+  [TBX], $X backslash Z$, [Accept],
+  [TBX], $X slash Z$, [Reject],
+)
+
 These three outcomes are proved by evaluating the code equations in HOL.
 The examples also cover iterated raising, ambiguity and empty input.
 \<close>

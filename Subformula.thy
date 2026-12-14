@@ -7,16 +7,16 @@ begin
 
 subsection \<open>Recovering the middle component\<close>
 
-text \<open>
+typst \<open>
 For a normal proof with conclusion in $V_0$, we claim that all exposed
-labels lie in $V_0$ for $\T$ and in $V_1$ for $\B$. Prove this simultaneously
-with a stronger assertion for $\B$. If the result is $X\slsh dY$ and
-$Y\in V_0$, then $X\in V_0$ and the proof can be bounded by $V_1$.
+labels lie in $V_0$ for $"T"$ and in $V_1$ for $"TB"$. Prove this simultaneously
+with a stronger assertion for $"TB"$. If the result is $X slash_d Y$ and
+$Y in V_0$, then $X in V_0$ and the proof can be bounded by $V_1$.
 
 For a lexical or application result, use subcategory closure. For a raised
-result the argument is $X\slsh{\bar d}U$, so membership of that argument
+result the argument is $X slash_(overline(d)) U$, so membership of that argument
 recovers both $X$ and the source $U$. For a composition ending in
-$X\slsh dZ$, start from $Z\in V_0$. The secondary premise recovers $Y$ and
+$X slash_d Z$, start from $Z in V_0$. The secondary premise recovers $Y$ and
 the primary premise then recovers $X$. Every intermediate slash has
 both children in $V_0$. This induction works with either association.
 \<close>
@@ -99,14 +99,16 @@ theorem harmonic_vocabulary:
   using local_vocabulary_iff[of TB \<Gamma> S] by (simp add: local_vocabulary_def)
 (*>*)
 
-text \<open>
-\begin{theorem}[Subformula property]
-$\Gamma\vdash_{\T}S\ \Longleftrightarrow\ \Gamma\vdash_{\T,V_0}S$.
-\end{theorem}
-\begin{theorem}[One-step closure]
-$\Gamma\vdash_{\B}S\ \Longleftrightarrow\ \Gamma\vdash_{\B,V_1}S$.
-\end{theorem}
-Both follow by taking $S\in V_0$ above. The converse forgets the bound.
+typst \<open>
+*Subformula property.* Application and raising suffice within $V_0$.
+
+@{theorem subformula_property}
+
+*One-step closure.* Harmonic composition needs at most $V_1$.
+
+@{theorem harmonic_vocabulary}
+
+Both follow by taking $S in V_0$ above. The converse forgets the bound.
 \<close>
 
 (*<*)
