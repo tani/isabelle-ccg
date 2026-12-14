@@ -33,8 +33,13 @@ jobs:
           printf '%s\n' '#!/bin/bash' 'exec java -jar "$RUNNER_TEMP/scala-cli.jar" "$@"' > scala-cli
           chmod +x scala-cli
           echo "$PWD" >> "$GITHUB_PATH"
+      - uses: cachix/install-nix-action@v32
+      - name: Install Isabelle/HOL from the locked flake
+        run: |
+          nix build --no-update-lock-file --no-link .#isabelle
+          nix shell --no-update-lock-file .#isabelle -c isabelle version
       - name: Check proofs and export HTML and Scala
-        run: scripts/ci-isabelle.sh
+        run: nix shell --no-update-lock-file .#isabelle -c scripts/export.sh
       - name: Link the exported parser and verify all eight rules
         env:
           COURSIER_REPOSITORIES: https://repo.maven.apache.org/maven2

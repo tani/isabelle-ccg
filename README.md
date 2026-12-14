@@ -43,11 +43,23 @@ Scala.js にリンクする。テスト後に GitHub Pages に配布する。プ
 論文の可視ブロックは Pandoc で数式を含む HTML（MathML）にも変換する。論文 PDF はリポジトリ内の版を配布する。
 Pages の公開元には GitHub Actions を指定する。
 
-Isabelle2026、JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Pandoc 3、Chrome を使う。
+CI とローカルで同じ `flake.lock` を使う。Nix の `nix-command` と `flakes` を有効にしておく。
+`flake.nix` は HOL ヒープを含む Nixpkgs の Isabelle2025-2 を提供する。
+初版 PDF の組版には Isabelle2026 を使った。
+
+```sh
+nix build --no-link .#isabelle
+nix shell .#isabelle -c isabelle version
+nix develop
+```
+
+`nix develop` で開いたシェルから `scripts/export.sh` を実行できる。
+次の手順では同じ環境を一つのコマンドに限定して使う。デモには別途
+JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Pandoc 3、Chrome を使う。
 ローカルで Chrome の場所が異なる場合は CHROME_PATH を設定する。
 
 ```sh
-scripts/export.sh
+nix shell .#isabelle -c scripts/export.sh
 scripts/link.sh
 node web/tests/parser.mjs
 npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
