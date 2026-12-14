@@ -50,16 +50,14 @@ CI とローカルで同じ `flake.lock` を使う。Nix の `nix-command` と `
 ```sh
 nix build --no-link .#isabelle
 nix shell .#isabelle -c isabelle version
-nix develop
+nix shell .#isabelle -c scripts/export.sh
 ```
 
-`nix develop` で開いたシェルから `scripts/export.sh` を実行できる。
-次の手順では同じ環境を一つのコマンドに限定して使う。デモには別途
-JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Pandoc 3、Chrome を使う。
-ローカルで Chrome の場所が異なる場合は CHROME_PATH を設定する。
+デモの構築には `nix develop` で Scala CLI、Pandoc、Python 3、Node.js も導入する。
+ブラウザテストには Chrome が必要。場所が異なる場合は `CHROME_PATH` を設定する。
 
 ```sh
-nix shell .#isabelle -c scripts/export.sh
+nix develop
 scripts/link.sh
 node web/tests/parser.mjs
 npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0

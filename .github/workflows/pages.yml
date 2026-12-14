@@ -21,18 +21,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Install Scala CLI
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/virtuslab/scala-cli/cliBootstrapped/1.9.1/cliBootstrapped-1.9.1.jar -o scala-cli.jar
-          echo "0e0e175648d4a1c879b2debccb1566930f42259de64b5103f7961e21fcde43a0  scala-cli.jar" | sha256sum --check
-          printf '%s\n' '#!/bin/bash' 'exec java -jar "$RUNNER_TEMP/scala-cli.jar" "$@"' > scala-cli
-          chmod +x scala-cli
-          echo "$PWD" >> "$GITHUB_PATH"
       - uses: cachix/install-nix-action@v32
       - name: Install Isabelle/HOL from the locked flake
         run: |
@@ -41,16 +29,13 @@ jobs:
       - name: Check proofs and export HTML and Scala
         run: nix shell --no-update-lock-file .#isabelle -c scripts/export.sh
       - name: Link the exported parser and verify all eight rules
-        env:
-          COURSIER_REPOSITORIES: https://repo.maven.apache.org/maven2
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc
-          scripts/link.sh
-          node web/tests/parser.mjs
+          nix develop --no-update-lock-file -c scripts/link.sh
+          nix develop --no-update-lock-file -c node web/tests/parser.mjs
       - name: Exercise the demo in Chrome
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
-          node web/tests/browser.mjs
+          nix develop --no-update-lock-file -c npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
+          nix develop --no-update-lock-file -c node web/tests/browser.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

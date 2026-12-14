@@ -17,7 +17,8 @@
         let pkgs = nixpkgs.legacyPackages.${system};
         in {
           default = pkgs.mkShellNoCC {
-            packages = [ pkgs.isabelle ];
+            packages = with pkgs; [ isabelle scala-cli pandoc python3 nodejs ];
+            COURSIER_REPOSITORIES = "https://repo.maven.apache.org/maven2|https://maven-central.storage-download.googleapis.com/maven2";
           };
         });
     };
