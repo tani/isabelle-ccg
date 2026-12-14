@@ -47,6 +47,7 @@ jobs:
         env:
           COURSIER_REPOSITORIES: https://repo.maven.apache.org/maven2
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc
           scripts/link.sh
           node web/tests/parser.mjs
       - name: Exercise the demo in Chrome

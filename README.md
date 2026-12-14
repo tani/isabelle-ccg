@@ -1,6 +1,7 @@
 # 無制限の型上げを持つ範疇文法の決定可能性
 
 [導出木デモ](https://tani.github.io/isabelle-ccg/) ·
+[論文 HTML](https://tani.github.io/isabelle-ccg/article.html) ·
 [Isabelle HTML](https://tani.github.io/isabelle-ccg/theories/Unsorted/Categorial/index.html) ·
 [解析器の証明](Tree_Parser.thy) · [論文 PDF](output/categorial.pdf)
 
@@ -39,9 +40,10 @@ likes : (S\NP)/NP
 
 `main` の更新時に、全理論を検査し、Isabelle の HTML 文書と Scala コードを生成して
 Scala.js にリンクする。テスト後に GitHub Pages に配布する。プルリクエストでは検査のみを実行する。
-Pages の公開元には GitHub Actions を指定する。論文 PDF はリポジトリ内の版を配布する。
+論文の可視ブロックは Pandoc で数式を含む HTML（MathML）にも変換する。論文 PDF はリポジトリ内の版を配布する。
+Pages の公開元には GitHub Actions を指定する。
 
-Isabelle2026、JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Chrome を使う。
+Isabelle2026、JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Pandoc 3、Chrome を使う。
 ローカルで Chrome の場所が異なる場合は CHROME_PATH を設定する。
 
 ```sh

@@ -1,10 +1,12 @@
+import {once} from 'node:events';
 import {chromium} from 'playwright-core';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 
-const server = spawn('python3', ['-m','http.server','8364','--bind','127.0.0.1','--directory','build/site']);
+const server = spawn('python3', ['-u','-m','http.server','8364','--bind','127.0.0.1','--directory','build/site']);
 let browser;
 try {
+  await once(server.stdout,'data');
   browser = await chromium.launch({executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome'});
   const page = await browser.newPage({viewport:{width:1280,height:900}});
   const errors = [];
@@ -34,6 +36,9 @@ try {
   await presets.first().click();
   await ready('accepted');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole('link',{name:'Paper'}).click();
+  assert(await page.locator('math').count() > 200);
+  assert.match(await page.locator('body').innerText(),/Small model/);
   await page.getByRole('link',{name:'Theories'}).click();
   await page.getByText('Tree_Parser',{exact:true}).click();
   assert.match(await page.locator('body').innerText(),/licensed_tree_existence/);
