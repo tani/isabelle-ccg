@@ -109,7 +109,7 @@ M = 9n + |V₀| とする。深さ制限には V₀ に現れる原子だけを�
   `opposite_involution` は反転が対合であることを述べる。`concatenate` が旧 `seq` に当たる。
 - `Γ ⊢ₘ X` が通常の導出、`Γ ⊢ₘ,ᵥ X` が有界導出、`A ≼ₜ B` が0回以上の型上げ。
   `X / Y` と `X ∖ Y` では共に X が結果、Y が引数である。スラッシュは非結合。
-  `context includes category_syntax begin … end` の中で有効にする。標準の除算と集合差を外すのはこの範囲に限る。
+  `context includes category_syntax begin … end` の中で有効にする。標準の除算を外すのはこの範囲に限る。
 - `slash_closure` を共通化した。`closed_vocabulary`、`enumeration`、`marking` の各 locale が
   閉性、列挙仕様、圧縮写像の仮定をそれぞれまとめる。圧縮の証明は調和合成の正規化から独立している。
 - 右枝上のフレームの反転をコードでは星、論文では上線で表す。

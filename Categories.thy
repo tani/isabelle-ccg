@@ -85,7 +85,6 @@ abbreviation backward where "backward X Y \<equiv> Slash Backward X Y"
 
 bundle category_syntax
 begin
-no_notation (input) set_difference (infixl "\<setminus>" 65)
 no_notation inverse_divide (infixl "'/" 70)
 notation forward (infix "'/" 70)
 notation backward (infix "\<setminus>" 70)
