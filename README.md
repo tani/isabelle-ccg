@@ -1,10 +1,61 @@
 # 無制限の型上げを持つ範疇文法の決定可能性
 
+[導出木デモ](https://tani.github.io/isabelle-ccg/) ·
+[Isabelle HTML](https://tani.github.io/isabelle-ccg/theories/Unsorted/Categorial/index.html) ·
+[解析器の証明](Tree_Parser.thy) · [論文 PDF](output/categorial.pdf)
+
 [tani/lean-ccg の afc691a](https://github.com/tani/lean-ccg/tree/afc691a8704eddae4fd4914a0b687d4dfd9059ab)
 をもとにした Isabelle2026 / HOL の独立セッション。英語論文は `output/categorial.pdf`。
 本文の原稿、数学的定義、Isar 証明は同じ理論ファイルに収めた。
 `document/root.tex` は組版を担当する。論文の第8節の判定定理と付録Bの対応表は Isabelle の
 antiquotation を使っている。本文の数式と証明の解説は手で記述した。
+
+## 導出木の構成
+
+デモでは各行に語と範疇を入力する。たとえば TB で目標を `S/NP` とし、次の2行を入力すると、
+Alice の型上げと likes との前向き調和合成で目的語を待つ構成素が得られる。
+
+```text
+Alice : NP
+likes : (S\NP)/NP
+```
+
+語彙の候補は `|` で区切る。スラッシュを重ねる場合は括弧で結合を明示する。
+導出線を選ぶと規則と前提が表示され、SVG として保存できる。
+
+新しい理論 `Tree_Parser.thy` は既存の判定関数を変更せずに、語順に並んだ葉、
+型上げ1回につき1個の単項節点、二項規則の直後の範疇を記録した導出木を返す。
+最初に見つかった木を1本返す。一般の交差合成では、局所探索を使い切った後に深さ制限探索へ進む。
+
+| 定理 | 内容 |
+|---|---|
+| `tree_existence` | 指定した葉と結論を持つ正しい木が存在することと無制限の導出可能性が同値 |
+| `derive_tree_iff` | 固定された範疇列で木の構成が成功することと `decide` が同値 |
+| `parse_tree_sound` | 返された木は全規則、辞書、語順、目標を満たす |
+| `licensed_tree_existence` | 辞書に適合する木の存在と `grammatical` が同値 |
+| `parse_tree_iff`, `tree_parser_correct` | 木を返す解析器の成功と `parse` および `grammatical` が同値。T、TB、TBX でそれぞれ Cgt、Cgtb、Cgtbbx に対応 |
+
+## GitHub Actions とローカル再現
+
+`main` の更新時に、全理論を検査し、Isabelle の HTML 文書と Scala コードを生成して
+Scala.js にリンクする。テスト後に GitHub Pages に配布する。プルリクエストでは検査のみを実行する。
+Pages の公開元には GitHub Actions を指定する。論文 PDF はリポジトリ内の版を配布する。
+
+Isabelle2026、JDK 21、Scala CLI 1.9.1、Node.js、Python 3、Chrome を使う。
+ローカルで Chrome の場所が異なる場合は CHROME_PATH を設定する。
+
+```sh
+scripts/export.sh
+scripts/link.sh
+node web/tests/parser.mjs
+npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
+node web/tests/browser.mjs
+python3 -m http.server --directory build/site 8080
+```
+
+`build/site/CCG.scala` は Isabelle の出力そのもの。入力構文の読み取りと描画は証明の対象外である。
+Web Worker は `parse_entries` の結果を `check_entries` で再検査する。計算を停止した場合や
+15秒の制限に達した場合は未判定と表示する。Isabelle の解析器自体には時間制限を設けていない。
 
 ## 3つの主張
 
@@ -92,7 +143,7 @@ cmp out/Categorial.Code_Export/code/CCG.ML sml/CCG.ML
 
 ## 検証記録
 
-- Isabelle2026 で14理論と Isabelle Document のビルドに成功。並列度は1。特に nested の検査はメモリを使う。
+- 初版は Isabelle2026 で14理論と Isabelle Document のビルドに成功。並列度は1。特に nested の検査はメモリを使う。
 - Cgt、Cgtb、Cgtbbx、decide_iff、3つの有限領域定理、two_frames_necessary、optimized_decision のオラクル依存は空。
 - Examples の22件を code_simp で証明。さらに nonadjacent では後向き交差合成と前向き適用を明示して3語の例を証明した。
 - 生成された Standard ML で、同じ3語の例と深さ制限探索を含む11件が Poly/ML 5.9.2 で成功。

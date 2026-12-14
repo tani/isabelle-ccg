@@ -1,0 +1,74 @@
+name: Isabelle, Scala.js and Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Isabelle2026 and Scala CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=Isabelle2026_linux.tar.gz
+          for dist in https://isabelle.in.tum.de/website-Isabelle2026/dist https://mirror.clarkson.edu/isabelle/dist https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist; do
+            curl -fsSL --connect-timeout 15 --max-time 300 "$dist/$archive" -o "$archive" &&
+              echo "858c995b32216b3876bf395c3be843147d1f1eee404bc6c958d7534ee335e48d  $archive" | sha256sum --check && break
+          done
+          echo "858c995b32216b3876bf395c3be843147d1f1eee404bc6c958d7534ee335e48d  $archive" | sha256sum --check
+          tar -xzf "$archive"
+          echo "$PWD/Isabelle2026/bin" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/virtuslab/scala-cli/cliBootstrapped/1.9.1/cliBootstrapped-1.9.1.jar -o scala-cli.jar
+          echo "0e0e175648d4a1c879b2debccb1566930f42259de64b5103f7961e21fcde43a0  scala-cli.jar" | sha256sum --check
+          printf '%s\n' '#!/bin/bash' 'exec java -jar "$RUNNER_TEMP/scala-cli.jar" "$@"' > scala-cli
+          chmod +x scala-cli
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Check proofs and export HTML and Scala
+        run: scripts/export.sh
+      - name: Link the exported parser and verify all eight rules
+        env:
+          COURSIER_REPOSITORIES: https://repo.maven.apache.org/maven2
+        run: |
+          scripts/link.sh
+          node web/tests/parser.mjs
+      - name: Exercise the demo in Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.55.0
+          node web/tests/browser.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: build/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4

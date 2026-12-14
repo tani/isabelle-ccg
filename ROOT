@@ -14,6 +14,7 @@ session Categorial = HOL +
     Small_Model
     Decidability
     Optimizations
+    Tree_Parser
     Examples
     Code_Export
   document_files "root.tex"
