@@ -37,6 +37,7 @@ try {
   await ready('accepted');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole('link',{name:'Paper'}).click();
+  await page.waitForURL('**/article.html');
   assert(await page.locator('svg.typst-frame').count() > 200);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
   const facts = page.locator('.theorem');
@@ -58,6 +59,7 @@ try {
   assert.match(await page.locator('body').innerText(),/Small model/);
   await page.getByRole('link',{name:'Theories'}).click();
   await page.getByText('Tree_Parser',{exact:true}).click();
+  await page.waitForURL('**/Tree_Parser.html');
   assert.match(await page.locator('body').innerText(),/licensed_tree_existence/);
   assert.deepEqual(errors,[]);
   console.log('Browser presets, SVG, input errors, mobile layout, Typst paper, PDF and theory links passed.');
